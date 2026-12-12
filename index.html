@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>القطرية للنقل | قريباً — Qataria Transport | Coming Soon</title>
+<meta name="description" content="القطرية للنقل — حلول نقل احترافية للشركات والمصانع والرحلات. موقعنا الجديد قريباً." />
+<meta name="theme-color" content="#5a0d33" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --maroon-900:#2a0618;
+    --maroon-800:#3d0a24;
+    --maroon-700:#5a0d33;
+    --maroon-600:#7a1545;
+    --gold-300:#ecd9ae;
+    --gold-400:#d9bb7f;
+    --gold-500:#c6a05c;
+    --gold-600:#a9833f;
+    --ink:#fff;
+    --muted:rgba(255,255,255,.72);
+    --line:rgba(236,217,174,.22);
+    --glass:rgba(42,6,24,.48);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Cairo","Inter",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--maroon-900);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  html[lang="en"] body{font-family:"Inter","Cairo",system-ui,sans-serif}
+
+  /* ---------- Background ---------- */
+  .bg{position:fixed;inset:0;z-index:-3;overflow:hidden}
+  .bg img{
+    width:100%;height:100%;object-fit:cover;object-position:center 60%;
+    transform:scale(1.08);
+    filter:saturate(1.05) brightness(.9) blur(1.5px);
+    animation:kenburns 28s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{
+    from{transform:scale(1.08) translate3d(0,0,0)}
+    to{transform:scale(1.18) translate3d(-2%,-1.5%,0)}
+  }
+  .bg-overlay{
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(1200px 700px at 50% 45%, rgba(42,6,24,.35), rgba(42,6,24,.9) 75%),
+      linear-gradient(180deg, rgba(42,6,24,.75) 0%, rgba(58,10,36,.55) 40%, rgba(20,3,11,.95) 100%);
+  }
+  .bg-grain{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.08;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  /* diagonal brand ribbons echoing the ad */
+  .ribbon{position:fixed;z-index:-1;pointer-events:none;border-radius:60px}
+  .ribbon.r1{width:520px;height:120px;top:-40px;inset-inline-start:-140px;transform:rotate(-38deg);
+    background:linear-gradient(90deg,transparent,rgba(198,160,92,.35),transparent)}
+  .ribbon.r2{width:620px;height:90px;bottom:60px;inset-inline-end:-220px;transform:rotate(-38deg);
+    background:linear-gradient(90deg,transparent,rgba(122,21,69,.6),transparent)}
+
+  /* ---------- Layout ---------- */
+  .page{
+    min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;
+    max-width:1200px;margin:0 auto;padding:28px clamp(18px,4vw,40px);
+  }
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .brand{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:inherit}
+  .brand img{display:block;width:78px;height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  .brand .names{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+  .brand .en{font-family:"Inter",sans-serif;font-weight:500;font-size:13px;color:#fff;letter-spacing:.01em}
+  .brand .ar{font-family:"Cairo",sans-serif;font-weight:800;font-size:20px;color:var(--gold-400)}
+
+  .lang{
+    display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(42,6,24,.45);backdrop-filter:blur(10px);
+  }
+  .lang button{
+    all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font:600 13px "Inter",sans-serif;color:var(--muted);
+    transition:.25s;
+  }
+  .lang button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--maroon-900)}
+  .lang button:focus-visible{outline:2px solid var(--gold-300);outline-offset:2px}
+
+  main{display:flex;align-items:center;justify-content:center;padding:clamp(28px,6vh,64px) 0}
+  .hero{width:100%;max-width:860px;text-align:center}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(42,6,24,.5);backdrop-filter:blur(8px);
+    font-size:13px;font-weight:600;color:var(--gold-300);letter-spacing:.02em;
+  }
+  html[lang="en"] .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold-400);box-shadow:0 0 0 0 rgba(217,187,127,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(217,187,127,0)}100%{box-shadow:0 0 0 0 rgba(217,187,127,0)}}
+
+  h1{
+    margin:22px 0 14px;font-weight:800;line-height:1.15;
+    font-size:clamp(36px,6.4vw,74px);letter-spacing:-.01em;
+  }
+  html[lang="en"] h1{letter-spacing:-.03em}
+  h1 .gold{
+    background:linear-gradient(120deg,var(--gold-300),var(--gold-500) 45%,var(--gold-300) 70%,var(--gold-600));
+    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{to{background-position:200% center}}
+  .lead{max-width:640px;margin:0 auto;color:var(--muted);font-size:clamp(15px,1.7vw,18px);line-height:1.85}
+
+  /* ---------- Notify form ---------- */
+  .notify{max-width:560px;margin:38px auto 0}
+  .field{
+    display:flex;gap:6px;padding:6px;border-radius:999px;
+    background:rgba(42,6,24,.55);border:1px solid var(--line);backdrop-filter:blur(14px);
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .field:focus-within{border-color:var(--gold-400);box-shadow:0 0 0 4px rgba(198,160,92,.15)}
+  .field input{
+    flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;
+    padding:0 18px;font-weight:500;font-size:15px;font-family:inherit;
+  }
+  .field input::placeholder{color:rgba(255,255,255,.5)}
+  .btn{
+    border:0;cursor:pointer;border-radius:999px;padding:14px 24px;white-space:nowrap;
+    font-weight:700;font-size:15px;font-family:inherit;color:var(--maroon-900);
+    background:linear-gradient(135deg,var(--gold-300),var(--gold-500));
+    box-shadow:0 10px 24px -10px rgba(198,160,92,.8);transition:transform .2s, filter .2s;
+  }
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .hint{margin-top:10px;font-size:13px;color:rgba(255,255,255,.55);min-height:20px}
+  .hint.err{color:#ffb4b4}
+  .hint.ok{color:var(--gold-300)}
+
+  /* ---------- Services ---------- */
+  .services{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    font-size:13.5px;color:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+  }
+  .chip svg{width:18px;height:18px;color:var(--gold-400);flex:none}
+
+  /* ---------- Footer ---------- */
+  footer{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+    padding-top:22px;border-top:1px solid rgba(236,217,174,.14);
+  }
+  .contact{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .contact a{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;direction:ltr;
+    padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(42,6,24,.5);
+    font:600 14px "Inter",sans-serif;letter-spacing:.03em;transition:.2s;backdrop-filter:blur(8px);
+  }
+  .contact a:hover{border-color:var(--gold-400);color:var(--gold-300)}
+  .contact a svg{width:16px;height:16px;color:var(--gold-400)}
+  .contact a.wa svg{color:#4ade80}
+  .copy{font-size:13px;color:rgba(255,255,255,.5)}
+
+  /* ---------- Entrance animation ---------- */
+  .reveal{opacity:0;transform:translateY(18px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}.d5{animation-delay:.54s}.d6{animation-delay:.66s}
+  @keyframes in{to{opacity:1;transform:none}}
+
+  @media (max-width:560px){
+    .brand img{width:60px}
+    .brand .ar{font-size:16px}
+    .brand .en{font-size:11px}
+    .field{flex-direction:column;border-radius:20px;padding:8px}
+    .field input{padding:12px 12px}
+    .btn{width:100%}
+    footer{justify-content:center;text-align:center}
+    .contact{justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><img src="assets/bg.jpg" alt="" /></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+  <span class="ribbon r1" aria-hidden="true"></span>
+  <span class="ribbon r2" aria-hidden="true"></span>
+
+  <div class="page">
+    <header class="reveal d1">
+      <a class="brand" href="#" aria-label="Qataria Transport — القطرية للنقل">
+        <img src="assets/logo-symbol.png" alt="" width="562" height="383" />
+        <span class="names">
+          <span class="en">Qataria Transport</span>
+          <span class="ar">القطرية للنقل</span>
+        </span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow reveal d2"><span class="pulse"></span><span data-i18n="eyebrow"></span></span>
+        <h1 class="reveal d3"><span data-i18n="h1a"></span><br /><span class="gold" data-i18n="h1b"></span></h1>
+        <p class="lead reveal d3" data-i18n="lead"></p>
+
+        <form class="notify reveal d5" id="notify" novalidate>
+          <div class="field">
+            <label for="contact" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-i18n="placeholder"></label>
+            <input id="contact" name="contact" type="text" inputmode="email" autocomplete="email" data-i18n-ph="placeholder" />
+            <button class="btn" type="submit" data-i18n="cta"></button>
+          </div>
+          <p class="hint" id="hint" aria-live="polite" data-i18n="hint"></p>
+        </form>
+
+        <div class="services reveal d6">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 11h18M7 20v-3M17 20v-3"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/></svg><span data-i18n="s1"></span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 3V9l6 3V5h6v16z"/></svg><span data-i18n="s2"></span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/><circle cx="12" cy="12" r="10"/></svg><span data-i18n="s3"></span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6a2 2 0 0 0-2-1.5h-7a2 2 0 0 0-2 1.5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg><span data-i18n="s4"></span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="s5"></span></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="reveal d6">
+      <div class="contact">
+        <a href="tel:+201101444821"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>0110 144 4821</a>
+        <a href="tel:+201101444831"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>0110 144 4831</a>
+        <a class="wa" href="https://wa.me/201101444821" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+      </div>
+      <p class="copy" data-i18n="copy"></p>
+    </footer>
+  </div>
+
+<script>
+  // ===== Config =====
+
+  const I18N = {
+    ar: {
+      eyebrow: "نجهّز لكم تجربة جديدة",
+      h1a: "رحلتك القادمة",
+      h1b: "تبدأ قريباً",
+      lead: "القطرية للنقل تطلق منصتها الجديدة لحجز الرحلات ونقل موظفي الشركات والمصانع — أسطول حديث، سائقون محترفون، ومتابعة لحظية لكل رحلة.",
+      placeholder: "بريدك الإلكتروني أو رقم واتساب",
+      cta: "أبلغني عند الإطلاق",
+      hint: "كن أول من يعرف — بدون إزعاج.",
+      ok: "تم التسجيل! سنتواصل معك فور الإطلاق.",
+      err: "من فضلك أدخل بريداً إلكترونياً أو رقم هاتف صحيح.",
+      s1: "نقل الموظفين", s2: "خدمة المصانع", s3: "رحلات سياحية", s4: "سيارات VIP", s5: "تتبع مباشر",
+      copy: "© " + new Date().getFullYear() + " القطرية للنقل. جميع الحقوق محفوظة.",
+      launched: "أطلقنا!"
+    },
+    en: {
+      eyebrow: "Something new is on the way",
+      h1a: "Your next journey",
+      h1b: "starts soon",
+      lead: "Qataria Transport is launching a new platform for trip booking and corporate & factory staff transport — a modern fleet, professional drivers, and live tracking on every ride.",
+      placeholder: "Your email or WhatsApp number",
+      cta: "Notify me",
+      hint: "Be the first to know — no spam, ever.",
+      ok: "You're on the list! We'll reach out at launch.",
+      err: "Please enter a valid email or phone number.",
+      s1: "Staff transport", s2: "Factory shuttles", s3: "Tours & trips", s4: "VIP cars", s5: "Live tracking",
+      copy: "© " + new Date().getFullYear() + " Qataria Transport. All rights reserved.",
+      launched: "We're live!"
+    }
+  };
+
+  let lang = localStorage.getItem("qt-lang") || "ar";
+  const hint = document.getElementById("hint");
+
+  function applyLang(l){
+    lang = l;
+    const dict = I18N[l];
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = dict[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = dict[el.dataset.i18nPh]; });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+    if (localStorage.getItem("qt-subscribed")) { hint.textContent = dict.ok; hint.className = "hint ok"; }
+    localStorage.setItem("qt-lang", l);
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  applyLang(lang);
+
+  // ===== Notify form =====
+  const form = document.getElementById("notify");
+  const input = document.getElementById("contact");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = input.value.trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    const isPhone = /^\+?[\d\s-]{8,16}$/.test(v);
+    if (!isEmail && !isPhone){
+      hint.textContent = I18N[lang].err; hint.className = "hint err"; input.focus(); return;
+    }
+    // TODO: send `v` to your backend / form service here, e.g.
+    // fetch("/api/subscribe", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ contact: v, lang }) });
+    localStorage.setItem("qt-subscribed", "1");
+    hint.textContent = I18N[lang].ok; hint.className = "hint ok";
+    input.value = "";
+  });
+</script>
+</body>
+</html>
