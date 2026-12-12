@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#3a0623" />
 <meta property="og:title" content="القطرية للنقل — Qataria Transport" />
 <meta property="og:description" content="حلول نقل احترافية للشركات والمصانع والرحلات. منصتنا الجديدة قريباً." />
-<meta property="og:image" content="assets/hero-fleet.jpg" />
+<meta property="og:image" content="assets/bg-fleet.jpg" />
 <link rel="icon" type="image/png" href="assets/logo-symbol.png" />
-<link rel="preload" as="image" href="assets/hero-fleet.jpg" />
+<link rel="preload" as="image" href="assets/bg-fleet.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -76,15 +76,46 @@
   .btn-call:hover{background:var(--gold-soft);border-color:var(--gold)}
   .btn-call svg{width:16px;height:16px}
 
-  /* ================= Hero ================= */
-  .hero{padding-block:clamp(16px,4vh,48px) clamp(56px,8vh,96px);position:relative}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(40px,6vw,96px);align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:600;font-size:14px}
-  .eyebrow::before{content:"";width:32px;height:1px;background:var(--gold)}
+  /* ================= Header (over hero) ================= */
+  .site-header{position:absolute;inset-inline:0;top:0;z-index:5}
+
+  /* ================= Hero: full-screen photo, centred content ================= */
+  .hero{
+    position:relative;isolation:isolate;overflow:hidden;
+    min-height:100vh;min-height:100svh;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:112px var(--gutter) 96px;
+  }
+  .hero-bg{position:absolute;inset:0;z-index:-2;background:var(--bg-deep)}
+  .hero-bg img{
+    width:100%;height:100%;object-fit:cover;object-position:50% 78%;
+    transform-origin:50% 80%;animation:kenburns 36s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+  .hero::before{ /* overlay: dark behind the text, fleet left visible */
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 58% 50% at 50% 44%, rgba(42,6,24,.80) 0%, rgba(42,6,24,.55) 55%, rgba(42,6,24,0) 100%),
+      linear-gradient(180deg, rgba(42,6,24,.92) 0%, rgba(42,6,24,.55) 22%, rgba(42,6,24,.28) 55%, rgba(42,6,24,.35) 80%, var(--bg) 100%);
+  }
+  .hero::after{ /* side vignette */
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(42,6,24,.55),transparent 22%,transparent 78%,rgba(42,6,24,.55));
+  }
+  .hero-inner{width:100%;max-width:820px;display:flex;flex-direction:column;align-items:center}
+  .scroll-cue{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    width:26px;height:42px;border-radius:14px;border:1.5px solid rgba(232,211,163,.55);
+  }
+  .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold-light);animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);font-weight:600;font-size:13.5px;
+    padding:8px 16px;border-radius:999px;border:1px solid rgba(232,211,163,.28);background:rgba(42,6,24,.55);backdrop-filter:blur(8px)}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,163,95,.18)}
   html[lang="en"] .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
   h1{
-    margin-top:18px;font-weight:700;letter-spacing:-.005em;
-    font-size:clamp(34px,3.7vw,54px);line-height:1.3;
+    margin-top:22px;font-weight:700;letter-spacing:-.005em;
+    font-size:clamp(36px,4.6vw,66px);line-height:1.25;text-shadow:0 6px 40px rgba(20,3,11,.55);
   }
   html[lang="en"] h1{letter-spacing:-.03em;line-height:1.1}
   h1 .accent{
@@ -92,16 +123,17 @@
     background:linear-gradient(90deg,var(--gold-light),var(--gold));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .lead{margin-top:18px;color:var(--muted);font-size:clamp(15.5px,1.25vw,17px);line-height:1.9;max-width:500px}
+  .lead{margin-top:18px;color:rgba(255,255,255,.82);font-size:clamp(15.5px,1.35vw,18px);line-height:1.9;max-width:640px;text-shadow:0 2px 18px rgba(20,3,11,.7)}
   html[lang="en"] .lead{line-height:1.7}
 
-  .notify{margin-top:28px;max-width:500px}
+  .notify{margin-top:30px;width:100%;max-width:540px}
   .field{
     display:flex;align-items:center;gap:6px;padding:5px;border-radius:12px;
-    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    background:rgba(30,4,17,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);
+    box-shadow:0 20px 40px -20px rgba(0,0,0,.6);
     transition:border-color .2s,box-shadow .2s,background .2s;
   }
-  .field:focus-within{border-color:var(--gold);background:rgba(255,255,255,.08);box-shadow:0 0 0 4px rgba(201,163,95,.14)}
+  .field:focus-within{border-color:var(--gold);background:rgba(30,4,17,.75);box-shadow:0 0 0 4px rgba(201,163,95,.14)}
   .field input{
     flex:1;min-width:0;height:44px;background:transparent;border:0;outline:0;color:var(--text);
     padding-inline:14px;font-weight:500;font-size:15px;font-family:inherit;
@@ -123,43 +155,9 @@
   .hint.ok{color:var(--gold-light)}
 
   /* trust row */
-  .trust{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);list-style:none;max-width:500px}
-  .trust li{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;font-weight:500}
+  .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;margin-top:22px;list-style:none}
+  .trust li{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.85);font-size:14px;font-weight:500;text-shadow:0 1px 10px rgba(20,3,11,.8)}
   .trust svg{width:18px;height:18px;color:var(--gold);flex:none}
-
-  /* ================= Hero media ================= */
-  .hero-media{position:relative;margin:0}
-  .hero-media::before{ /* offset gold outline */
-    content:"";position:absolute;z-index:0;border-radius:28px;border:1px solid rgba(201,163,95,.38);
-    inset-block:22px -22px;inset-inline:22px -22px;
-  }
-  .hero-media::after{ /* soft brand glow */
-    content:"";position:absolute;z-index:-1;inset:10% 5%;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(201,163,95,.22),transparent);filter:blur(30px);
-  }
-  .frame{
-    position:relative;z-index:1;border-radius:24px;overflow:hidden;aspect-ratio:980/659;
-    border:1px solid rgba(232,211,163,.22);background:var(--bg-deep);
-    box-shadow:0 40px 80px -36px rgba(0,0,0,.85),0 0 0 6px rgba(255,255,255,.02);
-  }
-  .frame img{width:100%;height:100%;object-fit:cover;object-position:40% 60%;transform:scale(1.02);transition:transform 1.2s var(--ease)}
-  .hero-media:hover .frame img{transform:scale(1.05)}
-  .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,4,17,.35),transparent 35%);pointer-events:none}
-
-  .badge{
-    position:absolute;z-index:2;display:flex;align-items:center;gap:12px;
-    padding:12px 16px 12px 18px;border-radius:14px;background:rgba(255,255,255,.96);color:#2a0418;
-    box-shadow:0 18px 40px -18px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite;
-  }
-  .badge .b-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--brand);color:var(--gold-light);flex:none}
-  .badge .b-icon svg{width:19px;height:19px}
-  .badge strong{display:block;font-size:14px;font-weight:700;line-height:1.3}
-  .badge small{display:block;font-size:12.5px;color:#7a6570;margin-top:2px}
-  .badge .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 2s infinite;margin-inline-start:4px;align-self:flex-start}
-  .b1{bottom:-24px;inset-inline-start:-32px}
-  .b2{top:28px;inset-inline-end:-26px;animation-delay:-3s}
-  @keyframes float{50%{transform:translateY(-6px)}}
-  @keyframes ping{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
   /* ================= Services ================= */
   .services{padding-block:clamp(40px,6vw,72px) clamp(56px,7vw,96px)}
@@ -212,9 +210,6 @@
 
   /* ================= Responsive ================= */
   @media (max-width:1023px){
-    .hero-grid{grid-template-columns:1fr;gap:56px}
-    .lead,.notify,.trust{max-width:620px}
-    .hero-media{margin-inline:12px}
     .grid{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:640px){
@@ -226,14 +221,13 @@
     .btn-call{padding:10px}
     .field{flex-direction:column;align-items:stretch;padding:6px}
     .btn-primary{width:100%;height:48px}
-    .hero-grid{gap:44px}
-    .hero-media{margin-inline:0 10px}
-    .hero-media::before{inset-block:14px -14px;inset-inline:14px -14px;border-radius:22px}
-    .frame{border-radius:18px}
-    .b2{display:none}
-    .b1{bottom:-22px;inset-inline-start:12px;padding:10px 14px}
-    .badge .b-icon{width:34px;height:34px}
-    .trust{gap:12px 20px}
+    .hero{padding:104px var(--gutter) 84px;align-items:flex-start}
+    .hero-bg img{position:absolute;inset-inline:0;bottom:0;height:56%;object-position:52% 75%}
+    .hero::before{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 40%,rgba(42,6,24,.72) 52%,rgba(42,6,24,.25) 66%,rgba(42,6,24,.1) 84%,var(--bg) 100%)}
+    .hero::after{display:none}
+    .trust{gap:10px 18px}
+    .trust li{font-size:13px}
+    .scroll-cue{display:none}
     .grid{grid-template-columns:1fr;gap:12px}
     .card{display:grid;grid-template-columns:46px 1fr;column-gap:16px;padding:18px}
     .card .icon{grid-row:span 2}
@@ -252,7 +246,7 @@
 </head>
 <body>
 
-  <header class="container nav reveal d1">
+  <header class="site-header reveal d1"><div class="container nav">
     <a class="brand" href="#" aria-label="Qataria Transport — القطرية للنقل">
       <img src="assets/logo-symbol.png" alt="" width="562" height="383" />
       <span class="brand-names">
@@ -270,46 +264,33 @@
         <span data-i18n="call"></span>
       </a>
     </div>
-  </header>
+  </div></header>
 
   <main>
-    <section class="container hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow reveal d1" data-i18n="eyebrow"></span>
-          <h1 class="reveal d2"><span data-i18n="h1a"></span> <span class="accent" data-i18n="h1b"></span></h1>
-          <p class="lead reveal d2" data-i18n="lead"></p>
-          <form class="notify reveal d3" id="notify" novalidate>
-            <div class="field">
-              <label for="contact" class="sr-only" data-i18n="placeholder"></label>
-              <input id="contact" name="contact" type="text" inputmode="email" autocomplete="email" data-i18n-ph="placeholder" />
-              <button class="btn-primary" type="submit" data-i18n="cta"></button>
-            </div>
-            <p class="hint" id="hint" aria-live="polite"></p>
-          </form>
-          <ul class="trust reveal d4">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="t1"></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="t2"></span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="t3"></span></li>
-          </ul>
-        </div>
-
-        <figure class="hero-media reveal d2">
-          <div class="frame"><img src="assets/hero-fleet.jpg" alt="" width="980" height="659" fetchpriority="high" data-i18n-alt="alt" /></div>
-          <div class="badge b1">
-            <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
-            <span><strong data-i18n="b1t"></strong><small data-i18n="b1d"></small></span>
-            <span class="live" aria-hidden="true"></span>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"><img src="assets/bg-fleet.jpg" alt="" width="1590" height="715" fetchpriority="high" /></div>
+      <div class="hero-inner">
+        <span class="eyebrow reveal d1" data-i18n="eyebrow"></span>
+        <h1 class="reveal d2"><span data-i18n="h1a"></span> <span class="accent" data-i18n="h1b"></span></h1>
+        <p class="lead reveal d2" data-i18n="lead"></p>
+        <form class="notify reveal d3" id="notify" novalidate>
+          <div class="field">
+            <label for="contact" class="sr-only" data-i18n="placeholder"></label>
+            <input id="contact" name="contact" type="text" inputmode="email" autocomplete="email" data-i18n-ph="placeholder" />
+            <button class="btn-primary" type="submit" data-i18n="cta"></button>
           </div>
-          <div class="badge b2">
-            <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/></svg></span>
-            <span><strong data-i18n="b2t"></strong><small data-i18n="b2d"></small></span>
-          </div>
-        </figure>
+          <p class="hint" id="hint" aria-live="polite"></p>
+        </form>
+        <ul class="trust reveal d4">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="t1"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="t2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="t3"></span></li>
+        </ul>
       </div>
+      <a class="scroll-cue" href="#services" aria-label="Scroll"></a>
     </section>
 
-    <section class="container services" aria-labelledby="services-title">
+    <section class="container services" id="services" aria-labelledby="services-title">
       <div class="section-head">
         <div>
           <span class="kicker" data-i18n="kicker"></span>
@@ -375,9 +356,6 @@
       cta: "أبلغني عند الإطلاق",
       hint: "",
       t1: "أمان والتزام", t2: "دقة في المواعيد", t3: "تتبع مباشر",
-      b1t: "متابعة لحظية", b1d: "لكل رحلة على مدار الساعة",
-      b2t: "سائقون محترفون", b2d: "مدرَّبون وملتزمون",
-      alt: "أسطول القطرية للنقل: أتوبيس وميكروباصات وسيارات",
       ok: "تم التسجيل بنجاح، سنتواصل معك فور الإطلاق.",
       err: "من فضلك أدخل بريداً إلكترونياً أو رقم هاتف صحيح.",
       kicker: "خدماتنا",
@@ -401,9 +379,6 @@
       cta: "Notify me",
       hint: "",
       t1: "Safe & reliable", t2: "Always on time", t3: "Live tracking",
-      b1t: "Live monitoring", b1d: "Every trip, around the clock",
-      b2t: "Professional drivers", b2d: "Trained and dependable",
-      alt: "Qataria Transport fleet: coach, vans and cars",
       ok: "You're on the list. We'll be in touch at launch.",
       err: "Please enter a valid email or phone number.",
       kicker: "Our services",
@@ -429,7 +404,6 @@
     document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = dict[el.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = dict[el.dataset.i18nPh]; });
-    document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = dict[el.dataset.i18nAlt]; });
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
     if (localStorage.getItem("qt-subscribed")) { hint.textContent = dict.ok; hint.className = "hint ok"; }
     else { hint.className = "hint"; hint.textContent = ""; }
