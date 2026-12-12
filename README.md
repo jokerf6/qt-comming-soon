@@ -1,7 +1,7 @@
 # Qataria Transport — Coming Soon
 
 Bilingual (Arabic / English) coming-soon page for Qataria Transport (القطرية للنقل).
-
+ 
 - `index.html` — the page (HTML, CSS and JS in one file)
 - `assets/bg.jpg` — background image
 - `assets/logo-symbol.png` — horse symbol with transparent background
